@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Cup FC Mobile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#102d50,#071426);padding:35px 15px;text-align:center;border-bottom:3px solid #e6b94e}
+header h1{color:#f5c451;font-size:30px}
+header p{color:#cbd8e8}
+nav{display:flex;overflow-x:auto;background:#102440;position:sticky;top:0}
+nav button{flex:1;min-width:95px;padding:15px 8px;background:none;border:0;color:white;font-weight:bold}
+nav button:focus{color:#f5c451}
+main{padding:15px;max-width:850px;margin:auto}
+section{background:#122844;padding:18px;margin:15px 0;border-radius:12px}
+h2{color:#f5c451}
+.stat{display:flex;justify-content:space-around;text-align:center}
+.stat strong{display:block;font-size:24px;color:#f5c451}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:11px 5px;border-bottom:1px solid #344b68;text-align:center}
+th{color:#f5c451}
+footer{text-align:center;padding:25px;color:#9eb1c9}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+<header>
+<h1>❄️ WINTER CUP ❄️</h1>
+<h2>FC MOBILE</h2>
+<p>COMPÉTITION HIVER • SAISON 2026</p>
+</header>
+<nav>
+<button onclick="showPage('home')">Accueil</button>
+<button onclick="showPage('teams')">Participants</button>
+<button onclick="showPage('groups')">Groupes</button>
+<button onclick="showPage('matches')">Matchs</button>
+<button onclick="showPage('finals')">Phases finales</button>
+</nav>
+<main>
+<div id="home" class="page active">
+<section>
+<h2>🏆 Bienvenue à la Winter Cup</h2>
+<p>La grande compétition FC Mobile commence le 25 décembre !</p>
+<p>16 participants • 4 groupes • 8 qualifiés.</p>
+</section>
+<section class="stat">
+<div><strong>16</strong>Participants</div>
+<div><strong>4</strong>Groupes</div>
+<div><strong>8</strong>Qualifiés</div>
+</section>
+<section>
+<h2>📋 Format de la compétition</h2>
+<p>Chaque groupe contient 4 participants.</p>
+<p>Les matchs se jouent en aller-retour.</p>
+<p>Victoire : 3 points • Nul : 1 point • Défaite : 0 point.</p>
+<p>Les deux premiers de chaque groupe vont en quarts de finale.</p>
+</section>
+</div>
+<div id="teams" class="page">
+<section><h2>👥 Participants</h2><p>Les 16 participants seront affichés ici après leur inscription.</p></section>
+</div>
+<div id="groups" class="page">
+<h2>📊 Classements des groupes</h2>
+<div id="groupList"></div>
+</div>
+<div id="matches" class="page">
+<section><h2>⚽ Calendrier des matchs</h2><p>Les rencontres seront ajoutées après la répartition des groupes.</p></section>
+</div>
+<div id="finals" class="page">
+<section><h2>🏆 Phase finale</h2><p>Quarts de finale → Demi-finales → Grande finale.</p><p>Les 8 meilleurs participants seront qualifiés.</p></section>
+</div>
+</main>
+<footer>❄️ WINTER CUP FC MOBILE • 2026 ❄️</footer>
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+document.getElementById('groupList').innerHTML=['A','B','C','D'].map(g=>`
+<section>
+<h2>GROUPE ${g}</h2>
+<table>
+<tr><th>Participant</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Pts</th></tr>
+${[1,2,3,4].map(n=>`<tr><td>À déterminer ${n}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('')}
+</table>
+</section>`).join('');
+</script>
+</body>
+</html>
