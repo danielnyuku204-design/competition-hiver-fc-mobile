@@ -1,298 +1,367 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELTRIX LEAGUE - WINTER CUP</title>
+<meta name="theme-color" content="#081321">
+<title>VELTRIX LEAGUE — WINTER CUP</title>
 <style>
+:root{--bg:#07111f;--panel:#102139;--panel2:#0a1929;--gold:#f4c451;--text:#f5f7fb;--muted:#aab8ca;--line:#304761}
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 10px;background:linear-gradient(135deg,#173b62,#071426);border-bottom:3px solid #e9bd50}
-header h1{color:#f4c85b;font-size:27px}
-header h2,h2,h3{color:#f4c85b}
-header p{color:#d3e4f5}
-nav{display:flex;overflow-x:auto;background:#102743;position:sticky;top:0;z-index:5}
-nav button{background:none;border:0;color:white;padding:14px;white-space:nowrap;font-weight:bold}
-nav button.active{color:#f4c85b;border-bottom:2px solid #f4c85b}
-main{max-width:950px;margin:auto;padding:12px}
-.page{display:none}
-.page.active{display:block}
-.card{background:#132b47;padding:15px;border-radius:12px;margin:14px 0}
-.stats{display:flex;justify-content:space-around;text-align:center;gap:8px}
-.stats strong{display:block;color:#f4c85b;font-size:23px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:8px 3px;text-align:center;border-bottom:1px solid #344d6a}
-th{color:#f4c85b}
-.club{display:flex;align-items:center;gap:7px;text-align:left}
-.club-logo{width:32px;height:32px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:#203e60;border:1px solid #e9bd50;color:#f4c85b;font-size:10px;font-weight:bold;overflow:hidden}
-.club-logo img{width:100%;height:100%;object-fit:contain;background:white}
-.match{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:11px 2px;border-bottom:1px solid #344d6a;font-size:13px}
-.match-team{flex:1;min-width:0}
-.match-team:last-child{text-align:right}
-.score{font-weight:bold;color:#f4c85b;white-space:nowrap}
-input,select{background:#071426;color:white;border:1px solid #526985;border-radius:6px;padding:10px;width:100%;margin:5px 0}
-button.action{background:#e9bd50;color:#10213a;border:0;border-radius:7px;padding:11px;font-weight:bold;margin:5px 0}
-small{color:#b9c9da}
-.badge{color:#f4c85b;font-size:12px}
-footer{text-align:center;padding:25px;color:#9db2ca}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 12px;text-align:center;background:linear-gradient(135deg,#10213a,#29415e);border-bottom:3px solid var(--gold)}
+header h1{margin:0;color:var(--gold);font-size:28px;letter-spacing:2px}
+nav{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:20;background:#081523;padding:10px}
+nav button,.day-buttons button{border:1px solid var(--line);border-radius:9px;background:#172c45;color:white;padding:12px;font-weight:bold;white-space:nowrap}
+nav button.active,.day-buttons button.active{background:var(--gold);color:#111}
+main{max-width:1050px;margin:auto;padding:12px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid #263c56;border-radius:14px;padding:14px;margin:12px 0}
+h2,h3{color:var(--gold)}
+.hero{text-align:center;padding:24px 12px;background:linear-gradient(130deg,#172c47,#0d1929);border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--panel2);border-radius:10px;padding:12px;font-size:12px}
+.stat b{display:block;color:var(--gold);font-size:23px}
+.day-buttons{display:flex;gap:7px;overflow-x:auto;padding:8px 0}
+.match{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--panel2);border-radius:10px;padding:10px 6px;margin:8px 0}
+.club{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.club.right{justify-content:flex-end;text-align:right}
+.club-name{font-size:11px;font-weight:bold;overflow-wrap:anywhere}
+.sub{font-size:10px;color:var(--muted);font-weight:normal}
+.club-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.club-logo img{width:100%;height:100%;object-fit:contain;padding:2px}
+.fallback{background:#f4c451;color:#132238;font-size:10px;font-weight:900;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.score{color:var(--gold);font-weight:900;font-size:17px;min-width:48px;text-align:center}
+.status{text-align:center;color:var(--muted);font-size:10px}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+th,td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--gold);background:#091827}
+td.team{text-align:left;min-width:165px;white-space:normal}
+.qual{background:#174536}
+.rank{color:var(--gold);font-weight:900}
+.muted{color:var(--muted);line-height:1.5}
+.empty{padding:18px;text-align:center;color:var(--muted);background:var(--panel2);border-radius:9px}
+.notice{padding:12px;border-radius:9px;background:#332b16;color:#f7dda0;font-size:13px;line-height:1.5}
+.action,.danger{padding:12px;border:0;border-radius:9px;font-weight:bold}
+.action{background:var(--gold);color:#111}.danger{background:#a52f40;color:white}
+label{display:block;margin:8px 0 4px;color:var(--muted)}
+input,select{width:100%;padding:12px;margin:4px 0 10px;border:1px solid var(--line);border-radius:9px;background:#091827;color:white;font-size:16px}
+.score-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>❄️ VELTRIX LEAGUE ❄️</h1>
-<h2>WINTER CUP FC MOBILE</h2>
-<p>COMPÉTITION D'HIVER • 2026-2027</p>
-<p>🏆 20 PARTICIPANTS • 4 GROUPES • 1 TROPHÉE</p>
+<h1>VELTRIX LEAGUE</h1>
+<p>❄️ WINTER CUP · FC MOBILE</p>
 </header>
-<nav>
-<button class="active" onclick="show('home',this)">Accueil</button>
-<button onclick="show('teams',this)">Participants</button>
-<button onclick="show('groups',this)">Groupes</button>
-<button onclick="show('matches',this)">Matchs</button>
-<button onclick="show('finals',this)">Phases finales</button>
-<button onclick="show('admin',this)">Administration</button>
+
+<nav id="main-nav">
+<button class="active" data-page="accueil">Accueil</button>
+<button data-page="classement">Classement</button>
+<button data-page="participants">Participants</button>
+<button data-page="calendrier">Calendrier</button>
+<button data-page="finales">Phases finales</button>
+<button data-page="admin">Administration</button>
 </nav>
+
 <main>
-<div id="home" class="page active">
+<section id="accueil" class="page active">
+<div class="hero">
+<div style="font-size:38px">🏆 ❄️</div>
+<h2>WINTER CUP</h2>
+<p>20 participants · 8 journées · 8 qualifiés</p>
+<div class="stats">
+<div class="stat"><b>20</b>Participants</div>
+<div class="stat"><b>8</b>Matchs chacun</div>
+<div class="stat"><b>8</b>Qualifiés</div>
+</div>
+</div>
+
 <div class="card">
-<h2>🏆 Bienvenue à la Winter Cup !</h2>
-<p>Bienvenue dans la VELTRIX LEAGUE, la grande compétition d'hiver FC Mobile.</p>
-<p>20 participants vont s'affronter pour remporter le trophée !</p>
-<p class="badge">Début : 25 décembre 2026</p>
+<h2>📅 MATCHS DU JOUR</h2>
+<p id="today-date" class="muted"></p>
+<div id="today-matches"></div>
+<h3>Consulter une journée</h3>
+<div class="day-buttons" id="home-days"></div>
 </div>
-<div class="card stats">
-<div><strong>20</strong>Équipes</div>
-<div><strong>4</strong>Groupes</div>
-<div><strong>8</strong>Qualifiés</div>
-</div>
+
 <div class="card">
-<h2>📋 Règlement</h2>
-<p>• 4 groupes de 5 participants.</p>
-<p>• Matchs aller-retour.</p>
-<p>• Chaque équipe joue au maximum un match par jour.</p>
-<p>• Victoire : 3 points.</p>
-<p>• Match nul : 1 point.</p>
-<p>• Défaite : 0 point.</p>
-<p>• Les deux premiers de chaque groupe se qualifient.</p>
+<h2>🏆 TOP 8 PROVISOIRE</h2>
+<div id="top-eight"></div>
 </div>
+</section>
+
+<section id="classement" class="page">
 <div class="card">
-<h2>📅 Calendrier</h2>
-<p>Phase de groupes : 25 décembre au 3 janvier.</p>
-<p>Quarts : 4 janvier 2027.</p>
-<p>Demi-finales : 5 janvier 2027.</p>
-<p>Grande finale : 6 janvier 2027.</p>
+<h2>CLASSEMENT GÉNÉRAL</h2>
+<p class="muted">Les 8 premiers se qualifient. Critères : points, différence de buts, buts marqués.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>Participant / club</th><th>MJ</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr></thead>
+<tbody id="ranking"></tbody>
+</table>
 </div>
 </div>
-<div id="teams" class="page">
-<h2>👥 Les 20 participants</h2>
-<div id="teamList"></div>
-</div>
-<div id="groups" class="page">
-<h2>📊 Classements des groupes</h2>
-<p><small>Classement calculé automatiquement après les résultats.</small></p>
-<div id="groupList"></div>
-</div>
-<div id="matches" class="page">
-<h2>⚽ Calendrier des matchs</h2>
-<div id="matchList"></div>
-</div>
-<div id="finals" class="page">
-<h2>🏆 Phases finales</h2>
+</section>
+
+<section id="participants" class="page">
+<div class="card"><h2>LES 20 PARTICIPANTS</h2><div id="participants-list"></div></div>
+</section>
+
+<section id="calendrier" class="page">
 <div class="card">
-<h3>Quarts de finale — 4 janvier 2027</h3>
-<p>Q1 : 1er Groupe A contre 2e Groupe B</p>
-<p>Q2 : 1er Groupe B contre 2e Groupe A</p>
-<p>Q3 : 1er Groupe C contre 2e Groupe D</p>
-<p>Q4 : 1er Groupe D contre 2e Groupe C</p>
+<h2>CALENDRIER COMPLET</h2>
+<p class="muted">Chaque participant joue un match par journée contre un adversaire différent.</p>
+<div class="day-buttons" id="calendar-days"></div>
+<div id="calendar-games"></div>
 </div>
+</section>
+
+<section id="finales" class="page">
 <div class="card">
-<h3>Demi-finales — 5 janvier 2027</h3>
-<p>Vainqueur Q1 contre vainqueur Q3.</p>
-<p>Vainqueur Q2 contre vainqueur Q4.</p>
+<h2>PHASES FINALES</h2>
+<p class="muted">Les 8 premiers du classement final seront qualifiés.</p>
+<h3>Quarts de finale · 4 janvier 2027</h3>
+<div id="qf"></div>
+<h3>Demi-finales · 5 janvier 2027</h3>
+<div class="empty">Les affiches seront connues après les quarts de finale.</div>
+<h3>Finale · 6 janvier 2027</h3>
+<div class="empty">Les deux finalistes seront connus après les demi-finales.</div>
 </div>
+</section>
+
+<section id="admin" class="page">
 <div class="card">
-<h3>🥇 GRANDE FINALE — 6 JANVIER 2027</h3>
-<p>Les deux vainqueurs des demi-finales s'affrontent pour le trophée WINTER CUP.</p>
+<h2>ADMINISTRATION DES SCORES</h2>
+<div class="notice">Attention : les scores sont actuellement enregistrés uniquement sur l'appareil qui les saisit. Pour que tous les participants voient les mêmes résultats, il faudra connecter une base de données partagée.</div>
+<label for="admin-day">Journée</label>
+<select id="admin-day"></select>
+<label for="admin-match">Match</label>
+<select id="admin-match"></select>
+<div class="score-fields">
+<div><label for="score-a">Buts équipe gauche</label><input id="score-a" type="number" min="0" step="1" placeholder="0"></div>
+<div><label for="score-b">Buts équipe droite</label><input id="score-b" type="number" min="0" step="1" placeholder="0"></div>
 </div>
+<button class="action" id="save-score">ENREGISTRER LE SCORE</button>
+<button class="danger" id="reset-scores">Effacer les scores</button>
+<p id="admin-msg" class="muted"></p>
 </div>
-<div id="admin" class="page">
-<h2>⚙️ Administration des résultats</h2>
-<div class="card">
-<p>Choisis un match et entre son score.</p>
-<label>Match</label>
-<select id="matchSelect"></select>
-<div style="display:flex;gap:10px">
-<div style="flex:1"><label>Buts équipe 1</label><input id="score1" type="number" min="0" value="0"></div>
-<div style="flex:1"><label>Buts équipe 2</label><input id="score2" type="number" min="0" value="0"></div>
-</div>
-<button class="action" onclick="saveScore()">Enregistrer le résultat</button>
-<p id="message"></p>
-</div>
-<div class="card">
-<h3>Réinitialisation</h3>
-<button class="action" onclick="resetScores()">Effacer tous les scores</button>
-</div>
-</div>
+</section>
 </main>
-<footer>❄️ VELTRIX LEAGUE • WINTER CUP 2026-2027 ❄️</footer>
+
+<footer>VELTRIX LEAGUE · WINTER CUP FC MOBILE</footer>
+
 <script>
-const groups={
-A:[
-["ABED_KBY","Manchester City","MCI"],
-["Prosper Mkn","Flamengo","FLA"],
-["KERCHAK","Sporting CP","SCP"],
-["IMMA WANG'S47","Como","COM"],
-["YRO KAIZEN","Liverpool","LIV"]
-],
-B:[
-["Fanarce 7","Real Madrid","RMA"],
-["Essende Messie","Manchester United","MUN"],
-["NO_FACE","Botafogo","BOT"],
-["JOYCE TIMY","Boca Juniors","BOC"],
-["Prince Tshitenge","Bodo Glimt","BOD"]
-],
-C:[
-["Big Precious","Barça","BAR"],
-["Dięümęrčí Lüb’s","Sunderland","SUN"],
-["Daniel NK","Viking FK","VIK"],
-["Bano Traoré","Inter Miami","MIA"],
-["Henry 79","Al Nassr","NAS"]
-],
-D:[
-["Sekou","PSG","PSG"],
-["Ryan Pablo","Bayern","BAY"],
-["Sergio_lks","Al Ittihad","ITT"],
-["BENI","Aston Villa","AVL"],
-["Nbserge","Arsenal","ARS"]
-]
-};
-const roundDates=[
-"25 décembre 2026","26 décembre 2026","27 décembre 2026",
-"28 décembre 2026","29 décembre 2026","30 décembre 2026",
-"31 décembre 2026","1er janvier 2027","2 janvier 2027","3 janvier 2027"
+"use strict";
+
+const clubData=[
+["ABED_KBY","Manchester City","Manchester City F.C."],
+["Prosper Mkn","Flamengo","Clube de Regatas do Flamengo"],
+["KERCHAK","Sporting CP","Sporting CP"],
+["IMMA WANG'S47","Como","Como 1907"],
+["YRO KAIZEN","Liverpool","Liverpool F.C."],
+["Fanarce 7","Real Madrid","Real Madrid CF"],
+["Essende Messie","Manchester United","Manchester United F.C."],
+["NO_FACE","Botafogo","Botafogo de Futebol e Regatas"],
+["JOYCE TIMY","Boca Juniors","Boca Juniors"],
+["Prince Tshitenge","Bodo Glimt","FK Bodø/Glimt"],
+["Big Precious","Barça","FC Barcelona"],
+["Dięümęrčí Lüb’s","Sunderland","Sunderland A.F.C."],
+["Daniel NK","Viking FK","Viking FK"],
+["Bano Traoré","Inter Miami","Inter Miami CF"],
+["Henry 79","Al Nassr","Al-Nassr FC"],
+["Sekou","PSG","Paris Saint-Germain F.C."],
+["Ryan Pablo","Bayern","FC Bayern Munich"],
+["Sergio_lks","Al Ittihad","Al-Ittihad Club"],
+["BENI","Aston Villa","Aston Villa F.C."],
+["Nbserge","Arsenal","Arsenal F.C."]
 ];
-let matches=[];
-let scores=JSON.parse(localStorage.getItem("veltrixScores2027")||"{}");
-function show(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+
+const teams=clubData.map((c,i)=>({id:i+1,name:c[0],club:c[1],wiki:c[2]}));
+const startDate=new Date(2026,11,25);
+let scores={};
+try{scores=JSON.parse(localStorage.getItem("veltrixWinterScores")||"{}")||{};}catch(e){scores={};}
+let selectedDay=1;
+const logos={};
+
+function getTeam(id){return teams[id-1];}
+
+function buildSchedule(){
+ let ring=teams.map(t=>t.id),all=[];
+ for(let day=1;day<=8;day++){
+  for(let i=0;i<10;i++)all.push({a:ring[i],b:ring[19-i],day});
+  ring=[ring[0],ring[19],...ring.slice(1,19)];
+ }
+ return all;
 }
-function crest(team){
-return `<span class="club-logo" data-club="${encodeURIComponent(team[1])}">${team[2]}</span>`;
+const games=buildSchedule();
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("#main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
 }
-function generateMatches(){
-matches=[];
-Object.entries(groups).forEach(([g,teams])=>{
-let rotation=[...teams,null];
-let firstLeg=[];
-for(let r=0;r<5;r++){
-for(let i=0;i<3;i++){
-let home=rotation[i],away=rotation[5-i];
-if(home&&away)firstLeg.push({group:g,home,away,round:r+1});
-}
-rotation=[rotation[0],rotation[5],rotation[1],rotation[2],rotation[3],rotation[4]];
-}
-firstLeg.forEach(m=>matches.push({
-id:matches.length+1,group:m.group,home:m.home,away:m.away,
-round:m.round,date:roundDates[m.round-1]
-}));
-firstLeg.forEach(m=>matches.push({
-id:matches.length+1,group:m.group,home:m.away,away:m.home,
-round:m.round+5,date:roundDates[m.round+4]
-}));
+document.getElementById("main-nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");
+ if(b)showPage(b.dataset.page);
 });
+
+function logo(t){
+ const content=logos[t.id]?`<img src="${logos[t.id]}" alt="Logo ${t.club}" loading="lazy">`:`<span class="fallback">${t.club.slice(0,3).toUpperCase()}</span>`;
+ return `<span class="club-logo">${content}</span>`;
 }
-function renderTeams(){
-document.getElementById("teamList").innerHTML=
-Object.entries(groups).map(([g,teams])=>`
-<div class="card"><h3>Groupe ${g}</h3>
-${teams.map(t=>`<div class="match"><span class="club">${crest(t)}${t[0]}</span><small>${t[1]}</small></div>`).join("")}
-</div>`).join("");
+
+function matchCard(m){
+ const a=getTeam(m.a),b=getTeam(m.b),s=scores[m.a+"-"+m.b];
+ return `<div class="match">
+ <div class="club">${logo(a)}<span class="club-name">${a.name}<br><span class="sub">${a.club}</span></span></div>
+ <div><div class="score">${s?`${s.a} - ${s.b}`:"VS"}</div><div class="status">${s?"Terminé":"À jouer"}</div></div>
+ <div class="club right"><span class="club-name">${b.name}<br><span class="sub">${b.club}</span></span>${logo(b)}</div>
+ </div>`;
 }
-function statsFor(team){
-let s={j:0,v:0,n:0,d:0,bp:0,bc:0,pts:0};
-matches.forEach(m=>{
-if(!scores[m.id])return;
-let a=Number(scores[m.id][0]),b=Number(scores[m.id][1]);
-let home=m.home[0]===team[0],away=m.away[0]===team[0];
-if(!home&&!away)return;
-let pour=home?a:b,contre=home?b:a;
-s.j++;s.bp+=pour;s.bc+=contre;
-if(pour>contre){s.v++;s.pts+=3}
-else if(pour===contre){s.n++;s.pts++}
-else{s.d++}
-});
-return s;
+
+function dateForDay(day){const d=new Date(startDate);d.setDate(d.getDate()+day-1);return d;}
+function formatDate(d){return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+
+function renderDay(day,target){
+ document.getElementById(target).innerHTML=games.filter(g=>g.day===day).map(matchCard).join("");
 }
-function renderGroups(){
-document.getElementById("groupList").innerHTML=
-Object.entries(groups).map(([g,teams])=>{
-let sorted=teams.map(t=>({t,s:statsFor(t)})).sort((a,b)=>
-b.s.pts-a.s.pts||
-(b.s.bp-b.s.bc)-(a.s.bp-a.s.bc)||
-b.s.bp-a.s.bp
-);
-return `<div class="card"><h3>GROUPE ${g}</h3>
-<table><tr><th>Participant</th><th>J</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Pts</th></tr>
-${sorted.map(x=>`<tr><td>${x.t[0]}</td><td>${x.s.j}</td><td>${x.s.v}</td><td>${x.s.n}</td><td>${x.s.d}</td><td>${x.s.bp}</td><td>${x.s.bc}</td><td><b>${x.s.pts}</b></td></tr>`).join("")}
-</table></div>`;
-}).join("");
+function renderButtons(target){
+ document.getElementById(target).innerHTML=Array.from({length:8},(_,i)=>`<button type="button" data-day="${i+1}" class="${selectedDay===i+1?"active":""}">J${i+1}</button>`).join("");
 }
-function renderMatches(){
-document.getElementById("matchList").innerHTML=
-roundDates.map((date,index)=>{
-let round=index+1;
-return `<div class="card"><h3>📅 JOURNÉE ${round} — ${date}</h3>
-${Object.keys(groups).map(g=>`
-<h3>Groupe ${g}</h3>
-${matches.filter(m=>m.group===g&&m.round===round).map(m=>{
-let sc=scores[m.id];
-return `<div class="match"><span class="match-team">${m.home[0]}</span><span class="score">${sc?sc[0]+" - "+sc[1]:"VS"}</span><span class="match-team">${m.away[0]}</span></div>`;
-}).join("")}`).join("")}
-</div>`;
-}).join("");
+function chooseDay(day){
+ selectedDay=day;
+ renderButtons("home-days");renderButtons("calendar-days");
+ renderDay(day,"today-matches");renderDay(day,"calendar-games");
+ document.getElementById("today-date").textContent=`Journée ${day} · ${formatDate(dateForDay(day))}`;
 }
-function renderSelect(){
-document.getElementById("matchSelect").innerHTML=
-matches.map(m=>`<option value="${m.id}">J${m.round} • ${m.date} • ${m.group} • ${m.home[0]} - ${m.away[0]}</option>`).join("");
+function renderToday(){
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const day=Math.floor((today-startDate)/86400000)+1;
+ if(day>=1&&day<=8){
+  chooseDay(day);
+  document.getElementById("today-date").textContent=`Aujourd'hui · ${formatDate(today)} · Journée ${day}`;
+ }else if(day<1){
+  chooseDay(1);
+  document.getElementById("today-date").textContent=`La compétition commence le 25 décembre 2026. Voici les matchs de J1.`;
+ }else{
+  chooseDay(8);
+  document.getElementById("today-date").textContent=`La phase de championnat est terminée. Voici les matchs de J8.`;
+ }
+
+}
+
+function getTable(){
+ const rows=teams.map(t=>({id:t.id,mj:0,v:0,n:0,d:0,bp:0,bc:0,pts:0}));
+ games.forEach(g=>{
+  const s=scores[g.a+"-"+g.b];if(!s)return;
+  const a=rows[g.a-1],b=rows[g.b-1];
+  a.mj++;b.mj++;a.bp+=s.a;a.bc+=s.b;b.bp+=s.b;b.bc+=s.a;
+  if(s.a>s.b){a.v++;a.pts+=3;b.d++;}
+  else if(s.a<s.b){b.v++;b.pts+=3;a.d++;}
+  else{a.n++;b.n++;a.pts++;b.pts++;}
+ });
+ rows.forEach(r=>r.diff=r.bp-r.bc);
+ return rows.sort((a,b)=>b.pts-a.pts||b.diff-a.diff||b.bp-a.bp||a.id-b.id);
+}
+
+function renderRanking(){
+ const r=getTable();
+ document.getElementById("ranking").innerHTML=r.map((x,i)=>{
+  const t=getTeam(x.id);
+  return `<tr class="${i<8?"qual":""}">
+  <td class="rank">${i+1}</td>
+  <td class="team"><div class="club">${logo(t)}<span>${t.name}<br><span class="sub">${t.club}</span></span></div></td>
+  <td>${x.mj}</td><td>${x.v}</td><td>${x.n}</td><td>${x.d}</td>
+  <td>${x.bp}</td><td>${x.bc}</td><td>${x.diff>0?"+":""}${x.diff}</td><td><b>${x.pts}</b></td>
+  </tr>`;
+ }).join("");
+
+ document.getElementById("top-eight").innerHTML=r.slice(0,8).map((x,i)=>{
+  const t=getTeam(x.id);
+  return `<div class="match"><b class="rank">${i+1}.</b><div class="club">${logo(t)}<span class="club-name">${t.name} · ${t.club}</span></div><b>${x.pts} pts</b></div>`;
+ }).join("");
+}
+
+function renderParticipants(){
+ document.getElementById("participants-list").innerHTML=teams.map((t,i)=>
+ `<div class="match"><b class="rank">${i+1}.</b><div class="club">${logo(t)}<span class="club-name">${t.name}<br><span class="sub">${t.club}</span></span></div></div>`
+ ).join("");
+}
+
+function renderFinals(){
+ const r=getTable(),pairs=[[0,7],[3,4],[1,6],[2,5]];
+ document.getElementById("qf").innerHTML=pairs.map(p=>{
+  const a=getTeam(r[p[0]].id),b=getTeam(r[p[1]].id);
+  return `<div class="match"><div class="club">${logo(a)}<span class="club-name">${a.name}<br><span class="sub">${a.club}</span></span></div><b>VS</b><div class="club right"><span class="club-name">${b.name}<br><span class="sub">${b.club}</span></span>${logo(b)}</div></div>`;
+ }).join("");
+}
+
+function renderAll(){
+ renderRanking();renderParticipants();renderFinals();
+ renderDay(selectedDay,"today-matches");renderDay(selectedDay,"calendar-games");
+}
+
+function fillMatches(){
+ const day=Number(document.getElementById("admin-day").value||1);
+ const select=document.getElementById("admin-match");
+ select.innerHTML=games.filter(g=>g.day===day).map(g=>`<option value="${g.a}-${g.b}">${getTeam(g.a).name} contre ${getTeam(g.b).name}</option>`).join("");
+ loadScore();
+}
+function loadScore(){
+ const key=document.getElementById("admin-match").value,s=scores[key];
+ document.getElementById("score-a").value=s?s.a:"";
+ document.getElementById("score-b").value=s?s.b:"";
 }
 function saveScore(){
-let id=document.getElementById("matchSelect").value;
-let a=document.getElementById("score1").value,b=document.getElementById("score2").value;
-if(a===""||b===""||Number(a)<0||Number(b)<0){
-document.getElementById("message").textContent="Entre deux scores valides.";return;
-}
-scores[id]=[Number(a),Number(b)];
-localStorage.setItem("veltrixScores2027",JSON.stringify(scores));
-refresh();
-document.getElementById("message").textContent="Résultat enregistré !";
+ const key=document.getElementById("admin-match").value;
+ const a=document.getElementById("score-a").value,b=document.getElementById("score-b").value;
+ const msg=document.getElementById("admin-msg");
+ if(!key||a===""||b===""||Number(a)<0||Number(b)<0||!Number.isInteger(Number(a))||!Number.isInteger(Number(b))){
+  msg.textContent="Entre deux scores entiers valides.";return;
+ }
+ scores[key]={a:Number(a),b:Number(b)};
+ try{localStorage.setItem("veltrixWinterScores",JSON.stringify(scores));msg.textContent="Score enregistré sur cet appareil. Classement actualisé.";}
+ catch(e){msg.textContent="Le navigateur n'a pas pu sauvegarder le score.";}
+ renderAll();
 }
 function resetScores(){
-if(confirm("Effacer tous les résultats ?")){
-scores={};localStorage.removeItem("veltrixScores2027");refresh();
-document.getElementById("message").textContent="Tous les scores ont été effacés.";
+ if(!confirm("Effacer tous les scores de cet appareil ?"))return;
+ scores={};localStorage.removeItem("veltrixWinterScores");
+ document.getElementById("admin-msg").textContent="Scores effacés.";
+ renderAll();loadScore();
 }
-}
-function refresh(){renderGroups();renderMatches();renderSelect();}
-async function loadClubLogos(){
-document.querySelectorAll(".club-logo[data-club]").forEach(async el=>{
-let club=decodeURIComponent(el.dataset.club);
-try{
-let url="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(club+" football club")+"&gsrnamespace=0&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=100&format=json&origin=*";
-let response=await fetch(url),data=await response.json();
-let pages=data.query?.pages;if(!pages)return;
-let page=Object.values(pages)[0];
-if(page.thumbnail?.source){
-let img=document.createElement("img");img.src=page.thumbnail.source;img.alt="Logo "+club;
-img.onerror=()=>img.remove();el.textContent="";el.appendChild(img);
-}
-}catch(e){console.log("Logo non disponible : "+club)}
+
+document.getElementById("home-days").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-day]");if(b)chooseDay(Number(b.dataset.day));
 });
+document.getElementById("calendar-days").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-day]");if(b)chooseDay(Number(b.dataset.day));
+});
+document.getElementById("admin-day").innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}">Journée ${i+1}</option>`).join("");
+document.getElementById("admin-day").addEventListener("change",fillMatches);
+document.getElementById("admin-match").addEventListener("change",loadScore);
+document.getElementById("save-score").addEventListener("click",saveScore);
+document.getElementById("reset-scores").addEventListener("click",resetScores);
+
+renderButtons("home-days");renderButtons("calendar-days");
+renderToday();renderAll();fillMatches();
+
+async function loadLogos(){
+ for(const t of teams){
+  try{
+   const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.wiki.replace(/ /g,"_"));
+   const res=await fetch(url,{headers:{"accept":"application/json"}});
+   if(!res.ok)continue;
+   const data=await res.json();
+   const img=(data.thumbnail&&data.thumbnail.source)||(data.originalimage&&data.originalimage.source);
+   if(img){logos[t.id]=img;renderAll();}
+  }catch(e){}
+ }
 }
-generateMatches();renderTeams();refresh();loadClubLogos();
+loadLogos();
 </script>
 </body>
 </html>
