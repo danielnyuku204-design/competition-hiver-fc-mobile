@@ -1,92 +1,274 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winter Cup FC Mobile</title>
+<title>VELTRIX LEAGUE - Winter Cup</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#102d50,#071426);padding:35px 15px;text-align:center;border-bottom:3px solid #e6b94e}
-header h1{color:#f5c451;font-size:30px}
-header p{color:#cbd8e8}
-nav{display:flex;overflow-x:auto;background:#102440;position:sticky;top:0}
-nav button{flex:1;min-width:95px;padding:15px 8px;background:none;border:0;color:white;font-weight:bold}
-nav button:focus{color:#f5c451}
-main{padding:15px;max-width:850px;margin:auto}
-section{background:#122844;padding:18px;margin:15px 0;border-radius:12px}
-h2{color:#f5c451}
-.stat{display:flex;justify-content:space-around;text-align:center}
-.stat strong{display:block;font-size:24px;color:#f5c451}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:11px 5px;border-bottom:1px solid #344b68;text-align:center}
-th{color:#f5c451}
-footer{text-align:center;padding:25px;color:#9eb1c9}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 12px;background:linear-gradient(135deg,#173b62,#071426);border-bottom:3px solid #e9bd50}
+header h1{color:#f4c85b;font-size:27px;margin:8px}
+header p{color:#d3e4f5}
+nav{display:flex;overflow-x:auto;background:#102743;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;color:white;padding:15px;white-space:nowrap;font-weight:bold}
+nav button.active{color:#f4c85b;border-bottom:2px solid #f4c85b}
+main{max-width:900px;margin:auto;padding:12px}
 .page{display:none}
 .page.active{display:block}
+.card{background:#132b47;padding:15px;border-radius:12px;margin:14px 0}
+h2,h3{color:#f4c85b}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:8px}
+.stats strong{display:block;color:#f4c85b;font-size:23px}
+.group{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 4px;text-align:center;border-bottom:1px solid #344d6a}
+th{color:#f4c85b}
+.club{display:flex;align-items:center;gap:7px;text-align:left}
+.crest{width:30px;height:30px;flex-shrink:0;border:1px solid #e9bd50;border-radius:50%;display:grid;place-items:center;background:#203e60;color:#f4c85b;font-size:10px;font-weight:bold}
+.match{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #344d6a;font-size:13px}
+.score{font-weight:bold;color:#f4c85b;white-space:nowrap}
+input,select{background:#071426;color:white;border:1px solid #526985;border-radius:6px;padding:9px;width:100%;margin:5px 0}
+button.action{background:#e9bd50;color:#10213a;border:0;border-radius:7px;padding:11px;font-weight:bold;margin:5px 0}
+small{color:#b9c9da}
+footer{text-align:center;padding:25px;color:#9db2ca}
 </style>
 </head>
 <body>
 <header>
-<h1>❄️ WINTER CUP ❄️</h1>
-<h2>FC MOBILE</h2>
-<p>COMPÉTITION HIVER • SAISON 2026</p>
+<h1>❄️ VELTRIX LEAGUE ❄️</h1>
+<h2>WINTER CUP FC MOBILE</h2>
+<p>COMPÉTITION D'HIVER • 2026</p>
 </header>
+
 <nav>
-<button onclick="showPage('home')">Accueil</button>
-<button onclick="showPage('teams')">Participants</button>
-<button onclick="showPage('groups')">Groupes</button>
-<button onclick="showPage('matches')">Matchs</button>
-<button onclick="showPage('finals')">Phases finales</button>
+<button class="active" onclick="show('home',this)">Accueil</button>
+<button onclick="show('teams',this)">Participants</button>
+<button onclick="show('groups',this)">Groupes</button>
+<button onclick="show('matches',this)">Matchs</button>
+<button onclick="show('finals',this)">Phases finales</button>
+<button onclick="show('admin',this)">Administration</button>
 </nav>
+
 <main>
 <div id="home" class="page active">
-<section>
-<h2>🏆 Bienvenue à la Winter Cup</h2>
-<p>La grande compétition FC Mobile commence le 25 décembre !</p>
-<p>16 participants • 4 groupes • 8 qualifiés.</p>
-</section>
-<section class="stat">
-<div><strong>16</strong>Participants</div>
+<div class="card">
+<h2>🏆 Bienvenue à la Winter Cup !</h2>
+<p>Bienvenue dans la VELTRIX LEAGUE, la grande compétition d'hiver FC Mobile.</p>
+<p>20 participants vont s'affronter pour remporter le trophée !</p>
+</div>
+<div class="card stats">
+<div><strong>20</strong>Équipes</div>
 <div><strong>4</strong>Groupes</div>
 <div><strong>8</strong>Qualifiés</div>
-</section>
-<section>
-<h2>📋 Format de la compétition</h2>
-<p>Chaque groupe contient 4 participants.</p>
-<p>Les matchs se jouent en aller-retour.</p>
-<p>Victoire : 3 points • Nul : 1 point • Défaite : 0 point.</p>
-<p>Les deux premiers de chaque groupe vont en quarts de finale.</p>
-</section>
 </div>
+<div class="card">
+<h2>📋 Règlement</h2>
+<p>• 4 groupes de 5 participants.</p>
+<p>• Matchs aller-retour.</p>
+<p>• Victoire : 3 points.</p>
+<p>• Match nul : 1 point.</p>
+<p>• Défaite : 0 point.</p>
+<p>• Les deux premiers de chaque groupe se qualifient.</p>
+</div>
+<div class="card">
+<h2>⚽ Phase de groupes</h2>
+<p>8 matchs par participant • 80 matchs au total.</p>
+</div>
+</div>
+
 <div id="teams" class="page">
-<section><h2>👥 Participants</h2><p>Les 16 participants seront affichés ici après leur inscription.</p></section>
+<h2>👥 Les 20 participants</h2>
+<div id="teamList"></div>
 </div>
+
 <div id="groups" class="page">
 <h2>📊 Classements des groupes</h2>
+<p><small>Les classements se calculent automatiquement après la saisie des scores.</small></p>
 <div id="groupList"></div>
 </div>
+
 <div id="matches" class="page">
-<section><h2>⚽ Calendrier des matchs</h2><p>Les rencontres seront ajoutées après la répartition des groupes.</p></section>
+<h2>⚽ Calendrier des matchs</h2>
+<div id="matchList"></div>
 </div>
+
 <div id="finals" class="page">
-<section><h2>🏆 Phase finale</h2><p>Quarts de finale → Demi-finales → Grande finale.</p><p>Les 8 meilleurs participants seront qualifiés.</p></section>
+<h2>🏆 Phases finales</h2>
+<div class="card">
+<h3>Quarts de finale</h3>
+<p>Q1 : 1er Groupe A contre 2e Groupe B</p>
+<p>Q2 : 1er Groupe B contre 2e Groupe A</p>
+<p>Q3 : 1er Groupe C contre 2e Groupe D</p>
+<p>Q4 : 1er Groupe D contre 2e Groupe C</p>
+</div>
+<div class="card">
+<h3>Demi-finales</h3>
+<p>Vainqueur Q1 contre vainqueur Q3.</p>
+<p>Vainqueur Q2 contre vainqueur Q4.</p>
+</div>
+<div class="card">
+<h3>🥇 Grande finale</h3>
+<p>Les deux vainqueurs des demi-finales.</p>
+</div>
+</div>
+
+<div id="admin" class="page">
+<h2>⚙️ Administration des résultats</h2>
+<div class="card">
+<p>Choisis un match et entre son score.</p>
+<label>Match</label>
+<select id="matchSelect"></select>
+<div style="display:flex;gap:10px">
+<div><label>Buts équipe 1</label><input id="score1" type="number" min="0" value="0"></div>
+<div><label>Buts équipe 2</label><input id="score2" type="number" min="0" value="0"></div>
+</div>
+<button class="action" onclick="saveScore()">Enregistrer le résultat</button>
+<p id="message"></p>
+</div>
+<div class="card">
+<h3>Réinitialisation</h3>
+<button class="action" onclick="resetScores()">Effacer tous les scores</button>
+</div>
 </div>
 </main>
-<footer>❄️ WINTER CUP FC MOBILE • 2026 ❄️</footer>
+
+<footer>❄️ VELTRIX LEAGUE • WINTER CUP 2026 ❄️</footer>
+
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+const groups={
+A:[
+["ABED_KBY","Manchester City","MCI"],
+["Prosper Mkn","Flamengo","FLA"],
+["KERCHAK","Sporting CP","SCP"],
+["IMMA WANG'S47","Como","COM"],
+["YRO KAIZEN","Liverpool","LIV"]
+],
+B:[
+["Fanarce 7","Real Madrid","RMA"],
+["Essende Messie","Manchester United","MUN"],
+["NO_FACE","Botafogo","BOT"],
+["JOYCE TIMY","Boca Juniors","BOC"],
+["Prince Tshitenge","Bodo Glimt","BOD"]
+],
+C:[
+["Big Precious","Barça","BAR"],
+["Dięümęrčí Lüb’s","Sunderland","SUN"],
+["Daniel NK","Viking FK","VIK"],
+["Bano Traoré","Inter Miami","MIA"],
+["Henry 79","Al Nassr","NAS"]
+],
+D:[
+["Sekou","PSG","PSG"],
+["Ryan Pablo","Bayern","BAY"],
+["Sergio_lks","Al Ittihad","ITT"],
+["BENI","Aston Villa","AVL"],
+["Nbserge","Arsenal","ARS"]
+]
+};
+
+let matches=[];
+let scores=JSON.parse(localStorage.getItem("veltrixScores")||"{}");
+
+function crest(team){
+return `<span class="crest">${team[2]}</span>`;
 }
-document.getElementById('groupList').innerHTML=['A','B','C','D'].map(g=>`
-<section>
-<h2>GROUPE ${g}</h2>
-<table>
-<tr><th>Participant</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Pts</th></tr>
-${[1,2,3,4].map(n=>`<tr><td>À déterminer ${n}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('')}
-</table>
-</section>`).join('');
+function allTeams(){
+return Object.entries(groups).flatMap(([g,teams])=>teams.map(t=>({...{name:t[0],club:t[1],logo:t[2],group:g}})));
+}
+function show(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+function generateMatches(){
+matches=[];
+Object.entries(groups).forEach(([g,teams])=>{
+let round=1;
+for(let i=0;i<5;i++){
+for(let j=i+1;j<5;j++){
+matches.push({id:matches.length+1,group:g,home:teams[i],away:teams[j],round});
+matches.push({id:matches.length+1,group:g,home:teams[j],away:teams[i],round:round+5});
+}
+}
+});
+}
+function renderTeams(){
+document.getElementById("teamList").innerHTML=Object.entries(groups).map(([g,teams])=>`
+<div class="card"><h3>Groupe ${g}</h3>
+${teams.map(t=>`<div class="match"><span class="club">${crest(t)}${t[0]}</span><small>${t[1]}</small></div>`).join("")}
+</div>`).join("");
+}
+function statsFor(team){
+let s={j:0,v:0,n:0,d:0,bp:0,bc:0,pts:0};
+matches.forEach(m=>{
+if(!scores[m.id])return;
+let a=Number(scores[m.id][0]),b=Number(scores[m.id][1]);
+if(m.home[0]===team[0]){
+s.j++;s.bp+=a;s.bc+=b;
+if(a>b){s.v++;s.pts+=3}else if(a===b){s.n++;s.pts++}else s.d++;
+}
+});
+return s;
+}
+function renderGroups(){
+document.getElementById("groupList").innerHTML=Object.entries(groups).map(([g,teams])=>{
+let sorted=teams.map(t=>({t,s:statsFor(t)})).sort((a,b)=>
+b.s.pts-a.s.pts || (b.s.bp-b.s.bc)-(a.s.bp-a.s.bc) || b.s.bp-a.s.bp);
+return `<div class="card group"><h3>GROUPE ${g}</h3>
+<table><tr><th>Participant</th><th>J</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Pts</th></tr>
+${sorted.map(x=>`<tr>
+<td><span class="club">${crest(x.t)}${x.t[0]}</span></td>
+<td>${x.s.j}</td><td>${x.s.v}</td><td>${x.s.n}</td><td>${x.s.d}</td>
+<td>${x.s.bp}</td><td>${x.s.bc}</td><td><b>${x.s.pts}</b></td>
+</tr>`).join("")}</table>
+</div>`;
+}).join("");
+}
+function renderMatches(){
+document.getElementById("matchList").innerHTML=Object.keys(groups).map(g=>{
+let list=matches.filter(m=>m.group===g);
+return `<div class="card"><h3>GROUPE ${g}</h3>
+${list.map(m=>{
+let sc=scores[m.id];
+return `<div class="match">
+<span>${m.home[0]}</span>
+<span class="score">${sc?sc[0]+" - "+sc[1]:"VS"}</span>
+<span>${m.away[0]}</span>
+</div>`;
+}).join("")}</div>`;
+}).join("");
+}
+function renderSelect(){
+document.getElementById("matchSelect").innerHTML=matches.map(m=>
+`<option value="${m.id}">Groupe ${m.group} • ${m.home[0]} - ${m.away[0]}</option>`
+).join("");
+}
+function saveScore(){
+let id=document.getElementById("matchSelect").value;
+let a=document.getElementById("score1").value;
+let b=document.getElementById("score2").value;
+if(a===""||b===""){document.getElementById("message").textContent="Entre les deux scores.";return;}
+scores[id]=[Number(a),Number(b)];
+localStorage.setItem("veltrixScores",JSON.stringify(scores));
+refresh();
+document.getElementById("message").textContent="Résultat enregistré !";
+}
+function resetScores(){
+if(confirm("Effacer tous les résultats ?")){
+scores={};
+localStorage.removeItem("veltrixScores");
+refresh();
+}
+}
+function refresh(){
+renderGroups();renderMatches();renderSelect();
+}
+generateMatches();
+renderTeams();
+refresh();
 </script>
 </body>
 </html>
