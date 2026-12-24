@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Compétition Hiver FC Mobile</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#0b1428;color:white;font-family:Arial,sans-serif}
+
+header{background:#14294d;padding:25px 15px;text-align:center}
+
+header h1{color:#f5c451;margin:5px}
+
+nav{display:flex;overflow:auto;background:#17243d}
+
+nav button{background:none;color:white;border:0;padding:15px;white-space:nowrap}
+
+main{padding:15px}
+
+section{background:#17243d;padding:17px;margin-bottom:15px;border-radius:12px}
+
+h2{color:#f5c451}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+
+td,th{padding:10px 5px;border-bottom:1px solid #34445e;text-align:center}
+
+input{width:100%;padding:12px;margin:5px 0;border-radius:7px;border:0}
+
+.action{background:#e8b83d;color:#17243d;padding:12px;border:0;border-radius:7px;font-weight:bold}
+
+.group{margin-bottom:20px}
+
+footer{text-align:center;padding:20px;color:#9caec8}
+
+</style>
+
+</head>
